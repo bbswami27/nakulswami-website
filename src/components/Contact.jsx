@@ -111,23 +111,25 @@ export default function Contact({ darkMode }) {
                 <div className={`p-4 rounded-2xl border flex items-center gap-4 ${
                   darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
-                  <div className="w-11 h-11 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400">
+                  <div className="w-11 h-11 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500">
                     <Globe className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 font-medium">Website Domain</div>
-                    <div className="font-bold text-base text-white">https://nakulswami.com</div>
+                    <div className={`text-xs font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>Website Domain</div>
+                    <div className={`font-bold text-base ${darkMode ? 'text-white' : 'text-slate-900'}`}>https://nakulswami.com</div>
                   </div>
                 </div>
               </div>
 
               {/* SLA Response Guarantee */}
-              <div className="p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-xs space-y-1">
-                <div className="flex items-center gap-2 font-bold text-brand-400">
+              <div className={`p-4 rounded-2xl border text-xs space-y-1 ${
+                darkMode ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-50 border-brand-200'
+              }`}>
+                <div className="flex items-center gap-2 font-bold text-brand-500">
                   <Clock className="w-4 h-4" />
                   <span>Fast 2-Hour Response Time SLA</span>
                 </div>
-                <p className="text-slate-400">
+                <p className={darkMode ? 'text-slate-400' : 'text-slate-600'}>
                   All website inquiries are reviewed promptly. We will provide an upfront scope & quote within 2 hours.
                 </p>
               </div>

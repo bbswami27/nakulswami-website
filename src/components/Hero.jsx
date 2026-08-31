@@ -104,13 +104,15 @@ export default function Hero({ darkMode }) {
             </div>
 
             {/* Quick Stats Grid */}
-            <div className="pt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800/60">
+            <div className={`pt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t ${darkMode ? 'border-slate-800/60' : 'border-slate-200'}`}>
               {stats.map((stat, i) => (
                 <div key={i} className="space-y-1">
-                  <div className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+                  <div className={`text-2xl sm:text-3xl font-extrabold ${
+                    darkMode ? 'bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent' : 'text-slate-900'
+                  }`}>
                     {stat.value}
                   </div>
-                  <div className={`text-xs font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <div className={`text-xs font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                     {stat.label}
                   </div>
                 </div>

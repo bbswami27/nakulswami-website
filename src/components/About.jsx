@@ -42,7 +42,7 @@ export default function About({ darkMode }) {
         
         {/* Section Tag */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${
+          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider ${
             darkMode ? 'bg-brand-500/10 text-brand-400 border border-brand-500/20' : 'bg-brand-100 text-brand-700'
           }`}>
             <UserCheck className="w-4 h-4 text-brand-500" />
@@ -85,17 +85,23 @@ export default function About({ darkMode }) {
 
               {/* Quick Highlights */}
               <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-xl font-extrabold text-white">3+ Years</div>
-                  <div className="text-[10px] text-slate-400">Experience</div>
+                <div className={`p-3 rounded-xl border ${
+                  darkMode ? 'bg-slate-800/60 border-slate-700/60' : 'bg-white border-slate-200 shadow-sm'
+                }`}>
+                  <div className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-slate-900'}`}>3+ Years</div>
+                  <div className={`text-[10px] font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>Experience</div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-xl font-extrabold text-emerald-400">10+</div>
-                  <div className="text-[10px] text-slate-400">Websites</div>
+                <div className={`p-3 rounded-xl border ${
+                  darkMode ? 'bg-slate-800/60 border-slate-700/60' : 'bg-white border-slate-200 shadow-sm'
+                }`}>
+                  <div className="text-xl font-extrabold text-emerald-500">10+</div>
+                  <div className={`text-[10px] font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>Websites</div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-xl font-extrabold text-cyan-400">3+</div>
-                  <div className="text-[10px] text-slate-400">Android Apps</div>
+                <div className={`p-3 rounded-xl border ${
+                  darkMode ? 'bg-slate-800/60 border-slate-700/60' : 'bg-white border-slate-200 shadow-sm'
+                }`}>
+                  <div className="text-xl font-extrabold text-cyan-500">3+</div>
+                  <div className={`text-[10px] font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>Android Apps</div>
                 </div>
               </div>
 
@@ -121,12 +127,14 @@ export default function About({ darkMode }) {
               {values.map((v, idx) => {
                 const Icon = v.icon;
                 return (
-                  <div key={idx} className="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 space-y-2">
-                    <div className="w-9 h-9 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-400">
+                  <div key={idx} className={`p-4 rounded-2xl border space-y-2 ${
+                    darkMode ? 'bg-slate-800/50 border-slate-700/50' : 'bg-slate-50 border-slate-200 shadow-sm'
+                  }`}>
+                    <div className="w-9 h-9 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 font-bold">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h4 className="text-sm font-bold text-white">{v.title}</h4>
-                    <p className="text-xs text-slate-400 leading-relaxed">{v.description}</p>
+                    <h4 className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>{v.title}</h4>
+                    <p className={`text-xs leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>{v.description}</p>
                   </div>
                 );
               })}
@@ -149,20 +157,24 @@ export default function About({ darkMode }) {
               <h3 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                 Technical Stack & Expertise
               </h3>
-              <p className="text-xs text-slate-400">Tools and frameworks powering nakulswami.com builds</p>
+              <p className={`text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Tools and frameworks powering nakulswami.com builds</p>
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {skills.map((group, idx) => (
               <div key={idx} className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-brand-400 border-b border-slate-800 pb-2">
+                <h4 className={`text-xs font-bold uppercase tracking-wider text-brand-500 border-b pb-2 ${
+                  darkMode ? 'border-slate-800' : 'border-slate-200'
+                }`}>
                   {group.category}
                 </h4>
                 <ul className="space-y-2">
                   {group.items.map((item, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs font-medium text-slate-300">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <li key={i} className={`flex items-center gap-2 text-xs font-semibold ${
+                      darkMode ? 'text-slate-300' : 'text-slate-700'
+                    }`}>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}

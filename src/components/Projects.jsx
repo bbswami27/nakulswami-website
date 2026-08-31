@@ -180,7 +180,9 @@ export default function Projects({ darkMode }) {
                       }`}>
                         {project.title}
                       </h3>
-                      <p className="text-xs text-slate-400 font-medium">Client: {project.client}</p>
+                      <p className={`text-xs font-semibold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                        Client: {project.client}
+                      </p>
                     </div>
 
                     <p className={`text-sm line-clamp-2 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -191,24 +193,28 @@ export default function Projects({ darkMode }) {
                     {project.category === 'ongoing' && (
                       <div className="space-y-1.5 pt-2">
                         <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-amber-400">Development Progress</span>
-                          <span className="text-white">{project.progress}%</span>
+                          <span className="text-amber-500">Development Progress</span>
+                          <span className={darkMode ? 'text-white' : 'text-slate-900'}>{project.progress}%</span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div className={`w-full h-2 rounded-full overflow-hidden ${darkMode ? 'bg-slate-800' : 'bg-slate-200'}`}>
                           <div
                             className="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-1000"
                             style={{ width: `${project.progress}%` }}
                           />
                         </div>
-                        <p className="text-[11px] text-slate-400 pt-0.5">Stage: {project.statusStage}</p>
+                        <p className={`text-[11px] font-medium pt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
+                          Stage: {project.statusStage}
+                        </p>
                       </div>
                     )}
 
                     {/* Expected Date if Upcoming */}
                     {project.category === 'upcoming' && (
-                      <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs">
-                        <span className="text-slate-400">Expected Start:</span>
-                        <span className="font-bold text-cyan-400">{project.expectedStart}</span>
+                      <div className={`p-3 rounded-xl border flex items-center justify-between text-xs font-semibold ${
+                        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      }`}>
+                        <span className={darkMode ? 'text-slate-400' : 'text-slate-600'}>Expected Start:</span>
+                        <span className="font-bold text-cyan-500">{project.expectedStart}</span>
                       </div>
                     )}
 

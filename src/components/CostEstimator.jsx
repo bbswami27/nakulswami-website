@@ -147,21 +147,23 @@ export default function CostEstimator({ darkMode }) {
                     onClick={() => toggleAddon(addon.key)}
                     className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                       addons[addon.key]
-                        ? 'border-brand-500/80 bg-brand-500/10 text-white'
+                        ? darkMode
+                          ? 'border-brand-500 bg-brand-500/20 text-white font-bold'
+                          : 'border-brand-500 bg-brand-50 text-slate-900 font-bold shadow-sm'
                         : darkMode
                           ? 'border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700'
-                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-5 h-5 rounded-md flex items-center justify-center text-xs ${
-                        addons[addon.key] ? 'bg-brand-500 text-white' : 'bg-slate-800 text-transparent'
+                        addons[addon.key] ? 'bg-brand-500 text-white' : darkMode ? 'bg-slate-800 text-transparent' : 'bg-slate-200 text-transparent'
                       }`}>
                         <Check className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-semibold">{addon.name}</span>
                     </div>
-                    <span className="text-xs font-bold text-brand-400">+${addon.price}</span>
+                    <span className="text-xs font-bold text-brand-500">+${addon.price}</span>
                   </div>
                 ))}
               </div>

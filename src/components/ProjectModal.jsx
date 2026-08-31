@@ -82,7 +82,7 @@ export default function ProjectModal({ project, onClose, darkMode }) {
           
           {/* Overview */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-400 mb-2">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-500 mb-2">
               Project Summary
             </h3>
             <p className={`text-base leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose, darkMode }) {
 
           {/* Tech Stack */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-400 mb-2">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-500 mb-2">
               Technologies & Frameworks
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ export default function ProjectModal({ project, onClose, darkMode }) {
           {/* Key Highlights */}
           {project.highlights && (
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-brand-400 mb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-brand-500 mb-3">
                 Key Features & Architectural Highlights
               </h3>
               <ul className="space-y-2">
@@ -131,7 +131,7 @@ export default function ProjectModal({ project, onClose, darkMode }) {
           {/* Metrics if Completed */}
           {project.metrics && (
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-brand-400 mb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-brand-500 mb-3">
                 Delivered Business Results
               </h3>
               <div className="grid sm:grid-cols-3 gap-3">
