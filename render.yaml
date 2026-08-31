@@ -2,11 +2,8 @@ services:
   - type: web
     name: nakulswami-website
     env: static
-    buildCommand: npm install && npm run build
+    buildCommand: npm run build
     staticPublishPath: ./dist
-    envVars:
-      - key: NODE_VERSION
-        value: 20.11.0
     routes:
       - type: rewrite
         source: /*
